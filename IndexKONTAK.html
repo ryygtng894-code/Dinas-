@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeri Dokumentasi</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial;
+      background: url("https://i.ibb.co.com/BN9qH0T/IMG-20250822-WA0062.jpg") no-repeat center center/cover;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      background: rgba(0,0,0,0.6);
+      padding: 15px;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    header h1 {
+      font-size: 20px;
+      margin: 0;
+    }
+
+    /* Hamburger */
+    .menu-toggle {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      z-index: 10000;
+    }
+
+    .menu-toggle span {
+      width: 25px;
+      height: 3px;
+      background: white;
+      border-radius: 3px;
+    }
+
+    nav {
+      display: none;
+      position: absolute;
+      top: 60px;
+      right: 10px;
+      background: rgba(0,0,0,0.8);
+      padding: 10px;
+      border-radius: 8px;
+      z-index: 9999;
+    }
+
+    nav a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      padding: 8px;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    /* Tabs Foto / Video */
+    .tab-buttons {
+      margin: 20px auto;
+      text-align: center;
+    }
+
+    .tab-buttons button {
+      padding: 10px 20px;
+      margin: 5px;
+      border: none;
+      background: #000;
+      color: #fff;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .tab-buttons button.active {
+      background: #ffcc00;
+      color: #000;
+    }
+
+    /* Foto */
+    .destinasi-grid, .video-grid {
+      display: none;
+      padding: 20px;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .active {
+      display: flex;
+    }
+
+    .card, .video-card {
+      background: white;
+      width: 250px;
+      padding: 10px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    video {
+      width: 100%;
+      border-radius: 10px;
+    }
+  </style>
+
+  <script>
+    function toggleMenu() {
+      let menu = document.getElementById("navMenu");
+      menu.style.display = (menu.style.display === "block") ? "none" : "block";
+    }
+
+    function showTab(tab) {
+      document.getElementById("foto-grid").classList.remove("active");
+      document.getElementById("video-grid").classList.remove("active");
+
+      document.getElementById(tab).classList.add("active");
+
+      document.getElementById("btnFoto").classList.remove("active");
+      document.getElementById("btnVideo").classList.remove("active");
+
+      if (tab === "foto-grid") document.getElementById("btnFoto").classList.add("active");
+      else document.getElementById("btnVideo").classList.add("active");
+    }
+  </script>
+
+</head>
+<body>
+
+  <header>
+    <h1>Galeri Dokumentasi</h1>
+
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+
+    <nav id="navMenu">
+      <a href="index.html">Beranda</a>
+      <a href="profil.html">Profil</a>
+      <a href="galery.html">Galeri</a>
+    </nav>
+  </header>
+
+  <!-- Tombol Foto / Video -->
+  <div class="tab-buttons">
+    <button id="btnFoto" class="active" onclick="showTab('foto-grid')">Foto</button>
+    <button id="btnVideo" onclick="showTab('video-grid')">Video</button>
+  </div>
+
+  <!-- FOTO -->
+  <div class="destinasi-grid active" id="foto-grid">
+
+    <div class="card">
+      <img src="https://i.ibb.co.com/8n71KHLy/IMG-20250822-WA0062.jpg">
+      <div>Foto 1</div>
+    </div>
+
+    <div class="card">
+      <img src="https://i.ibb.co.com/6rjMHJ2S/IMG-20250822-WA0077.jpg">
+      <div>Foto 2</div>
+    </div>
+
+    <div class="card">
+      <img src="https://i.ibb.co.com/yhBfQzYP/IMG-20250822-WA0078.jpg">
+      <div>Foto 3</div>
+    </div>
+
+    <div class="card">
+      <img src="https://i.ibb.co.com/F7x9x8WQ/IMG-20250822-WA0079.jpg">
+      <div>Foto 4</div>
+    </div>
+
+    <div class="card">
+      <img src="https://i.ibb.co.com/kH8RqZrZ/IMG-20250822-WA0083.jpg">
+      <div>Foto 5</div>
+    </div>
+
+  </div>
+
+  <!-- VIDEO -->
+  <div class="video-grid" id="video-grid">
+
+    <div class="video-card">
+      <video controls>
+        <source src="video/video1.mp4" type="video/mp4">
+      </video>
+      <div>Video 1</div>
+    </div>
+
+    <div class="video-card">
+      <video controls>
+        <source src="video/video2.mp4" type="video/mp4">
+      </video>
+      <div>Video 2</div>
+    </div>
+
+    <div class="video-card">
+      <video controls>
+        <source src="video/video3.mp4" type="video/mp4">
+      </video>
+      <div>Video 3</div>
+    </div>
+
+  </div>
+
+</body>
+</html>
